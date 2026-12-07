@@ -4,7 +4,6 @@ import co.elastic.clients.transport.TransportOptions
 import co.elastic.clients.transport.rest5_client.Rest5ClientOptions
 import co.elastic.clients.transport.rest5_client.low_level.RequestOptions
 import no.digdir.catalogview.config.ElasticProperties
-import org.apache.hc.client5.http.ssl.TrustSelfSignedStrategy
 import org.apache.hc.core5.ssl.SSLContextBuilder
 import org.apache.hc.core5.ssl.SSLContexts
 import org.springframework.context.annotation.Bean
@@ -26,7 +25,6 @@ open class ElasticsearchConfig(private val elasticProperties: ElasticProperties)
         builder.loadTrustMaterial(
             File(elasticProperties.storePath),
             elasticProperties.storePass.toCharArray(),
-            TrustSelfSignedStrategy(),
         )
 
         return builder.build()
