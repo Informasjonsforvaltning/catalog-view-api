@@ -1,8 +1,5 @@
 package no.digdir.catalogview.elastic
 
-import co.elastic.clients.transport.TransportOptions
-import co.elastic.clients.transport.rest5_client.Rest5ClientOptions
-import co.elastic.clients.transport.rest5_client.low_level.RequestOptions
 import no.digdir.catalogview.config.ElasticProperties
 import org.apache.hc.core5.ssl.SSLContextBuilder
 import org.apache.hc.core5.ssl.SSLContexts
@@ -18,7 +15,7 @@ import javax.net.ssl.SSLContext
 
 @Configuration
 @EnableElasticsearchRepositories(basePackages = ["no.digdir.catalogview.elastic"])
-open class ElasticsearchConfig(private val elasticProperties: ElasticProperties) : ElasticsearchConfiguration() {
+class ElasticsearchConfig(private val elasticProperties: ElasticProperties) : ElasticsearchConfiguration() {
     private fun sslContext(): SSLContext {
         val builder: SSLContextBuilder = SSLContexts.custom()
 
@@ -45,17 +42,6 @@ open class ElasticsearchConfig(private val elasticProperties: ElasticProperties)
             .withSocketTimeout(Duration.ofSeconds(120))
 
         return builder.build()
-    }
-
-    override fun transportOptions(): TransportOptions {
-        val requestOptions =
-            RequestOptions.DEFAULT
-                .toBuilder()
-                .addHeader("Accept", "application/vnd.elasticsearch+json;compatible-with=8")
-                .addHeader("Content-Type", "application/vnd.elasticsearch+json;compatible-with=8")
-                .build()
-
-        return Rest5ClientOptions(requestOptions, false)
     }
 
     @Bean
